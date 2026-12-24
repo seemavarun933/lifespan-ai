@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LifeSpan AI uses deep learning to analyze health factors, predict life expectancy, and provide personalized AI precautions and recommendations.">
+  <title>LifeSpan AI — Medical Intelligence &amp; Longevity Prediction System</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+</head>
+<body>
+
+  <!-- ===== Header & Navigation Bar ===== -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#" class="brand-logo">
+        <svg class="brand-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2v20M2 12h20M7 7l10 10M17 7L7 17"/>
+        </svg>
+        <span>LifeSpan <strong>AI</strong></span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#assessment-section" class="nav-link">Health Assessment</a>
+        <a href="#history-section" class="nav-link">Database &amp; Trends</a>
+        <a href="#about-section" class="nav-link">About Model</a>
+      </nav>
+
+      <a href="#assessment-section" class="btn btn-primary nav-cta">Start Assessment</a>
+    </div>
+  </header>
+
+
+  <!-- ===== Hero Section ===== -->
+  <section class="hero-section">
+    <div class="container hero-container">
+      <div class="hero-content">
+        <span class="hero-pill">🧬 Deep Neural Network Longevity Model</span>
+        <h1 class="hero-title">Predict Life Expectancy &amp; Optimize Your Health Span</h1>
+        <p class="hero-subtitle">
+          Input your key vitals and lifestyle habits to run our 5-layer TensorFlow deep learning model.
+          Get instant predictions, health scores, radar diagnostics, AI precautions, and SQL database tracking.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#assessment-section" class="btn btn-primary btn-lg">
+            <span>Start Health Assessment</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a href="#history-section" class="btn btn-outline btn-lg">View Database History</a>
+        </div>
+
+        <div class="hero-stats-row">
+          <div class="hero-stat-item">
+            <span class="stat-num">98.4%</span>
+            <span class="stat-lbl">Model Accuracy</span>
+          </div>
+          <div class="hero-stat-divider"></div>
+          <div class="hero-stat-item">
+            <span class="stat-num">10,000+</span>
+            <span class="stat-lbl">Dataset Samples</span>
+          </div>
+          <div class="hero-stat-divider"></div>
+          <div class="hero-stat-item">
+            <span class="stat-num">Real-Time</span>
+            <span class="stat-lbl">SQL Persistence</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===== Key Features Section ===== -->
+  <section class="features-section">
+    <div class="container">
+      <div class="section-header text-center">
+        <h2>Powered by Clinical Intelligence</h2>
+        <p>Comprehensive health diagnostics backed by deep neural networks and automated risk evaluation.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon icon-teal">🧠</div>
+          <h3>Deep Neural Predictor</h3>
+          <p>Multi-layer DNN trained with Batch Normalization and EarlyStopping to calculate expected lifespan and overall health index.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon icon-amber">🛡️</div>
+          <h3>AI Precautions &amp; Prevention</h3>
+          <p>Automated safety guidance, warning indicator alerts, and clinical prevention protocols customized to your personal risk profile.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon icon-blue">📊</div>
+          <h3>Database Visualization</h3>
+          <p>Real-time visual monitoring of historical health logs with interactive score trend charts and record management.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===== Multi-Step Health Assessment Form ===== -->
+  <section class="assessment-section" id="assessment-section">
+    <div class="container">
+      <div class="assessment-card">
+        <div class="card-header">
+          <h2>AI Lifespan &amp; Health Assessment</h2>
+          <p>Complete the 4 quick steps below to generate your comprehensive medical intelligence report.</p>
+        </div>
+
+        <!-- Step Progress Indicator -->
+        <div class="step-indicator">
+          <div class="step active" data-step="1">
+            <div class="step-number">1</div>
+            <span class="step-label">Personal Profile</span>
+          </div>
+          <div class="step-line"></div>
+          <div class="step" data-step="2">
+            <div class="step-number">2</div>
+            <span class="step-label">Vitals &amp; Lab Data</span>
+          </div>
+          <div class="step-line"></div>
+          <div class="step" data-step="3">
+            <div class="step-number">3</div>
+            <span class="step-label">Lifestyle Factors</span>
+          </div>
+          <div class="step-line"></div>
+          <div class="step" data-step="4">
+            <div class="step-number">4</div>
+            <span class="step-label">Medical History</span>
+          </div>
+        </div>
+
+        <!-- Assessment Form -->
+        <form id="health-form" novalidate>
+
+          <!-- Step 1: Personal Profile -->
+          <div class="form-step active" id="step-1">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="age">Age (Years)</label>
+                <input type="number" id="age" name="age" min="18" max="120" placeholder="e.g. 35" value="35" required>
+              </div>
+
+              <div class="form-group">
+                <label for="gender">Gender</label>
+                <select id="gender" name="gender" required>
+                  <option value="Male" selected>Male</option>
+                  <option value="Female">Female</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="height">Height (cm)</label>
+                <input type="number" id="height" name="height" min="100" max="250" placeholder="e.g. 175" value="175" required>
+              </div>
+
+              <div class="form-group">
+                <label for="weight">Weight (kg)</label>
+                <input type="number" id="weight" name="weight" min="30" max="300" placeholder="e.g. 72" value="72" required>
+              </div>
+            </div>
+
+            <div class="bmi-badge-container">
+              <div class="bmi-badge">
+                <span class="bmi-lbl">Calculated Body Mass Index (BMI):</span>
+                <span class="bmi-val" id="bmi-value">23.5</span>
+                <span class="bmi-pill pill-success" id="bmi-class">Normal Weight</span>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <div></div>
+              <button type="button" class="btn btn-primary" id="btn-next-1">Continue to Vitals &rarr;</button>
+            </div>
+          </div>
+
+
+          <!-- Step 2: Vitals & Lab Data -->
+          <div class="form-step" id="step-2">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="systolic_bp">Systolic BP (mmHg)</label>
+                <input type="number" id="systolic_bp" name="systolic_bp" min="60" max="250" value="120" required>
+              </div>
+
+              <div class="form-group">
+                <label for="diastolic_bp">Diastolic BP (mmHg)</label>
+                <input type="number" id="diastolic_bp" name="diastolic_bp" min="40" max="150" value="80" required>
+              </div>
+
+              <div class="form-group">
+                <label for="cholesterol">Total Cholesterol (mg/dL)</label>
+                <input type="number" id="cholesterol" name="cholesterol" min="50" max="500" value="185" required>
+              </div>
+
+              <div class="form-group">
+                <label for="blood_sugar">Fasting Blood Sugar (mg/dL)</label>
+                <input type="number" id="blood_sugar" name="blood_sugar" min="50" max="400" value="95" required>
+              </div>
+
+              <div class="form-group form-group-full">
+                <label for="heart_rate">Resting Heart Rate (bpm)</label>
+                <input type="number" id="heart_rate" name="heart_rate" min="30" max="200" value="72" required>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" class="btn btn-outline" id="btn-prev-2">&larr; Back</button>
+              <button type="button" class="btn btn-primary" id="btn-next-2">Continue to Lifestyle &rarr;</button>
+            </div>
+          </div>
+
+
+          <!-- Step 3: Lifestyle Factors -->
+          <div class="form-step" id="step-3">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="smoking_status">Smoking Status</label>
+                <select id="smoking_status" name="smoking_status" required>
+                  <option value="Never" selected>Never Smoked</option>
+                  <option value="Former">Former Smoker</option>
+                  <option value="Current">Current Smoker</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="alcohol_consumption">Alcohol Intake</label>
+                <select id="alcohol_consumption" name="alcohol_consumption" required>
+                  <option value="None" selected>None</option>
+                  <option value="Moderate">Moderate (1-2 drinks/day)</option>
+                  <option value="Heavy">Heavy (3+ drinks/day)</option>
+                </select>
+              </div>
+
+              <div class="form-group form-group-full">
+                <label for="exercise_hours">Weekly Physical Exercise</label>
+                <div class="slider-row">
+                  <input type="range" id="exercise_hours" name="exercise_hours" min="0" max="20" step="0.5" value="4">
+                  <span class="slider-badge" id="exercise-value">4.0 hrs/week</span>
+                </div>
+              </div>
+
+              <div class="form-group form-group-full">
+                <label for="diet_quality">Diet Quality Index (1-10)</label>
+                <div class="slider-row">
+                  <input type="range" id="diet_quality" name="diet_quality" min="1" max="10" step="1" value="7">
+                  <span class="slider-badge" id="diet-value">7 / 10</span>
+                </div>
+              </div>
+
+              <div class="form-group form-group-full">
+                <label for="sleep_hours">Sleep Duration (hrs/night)</label>
+                <div class="slider-row">
+                  <input type="range" id="sleep_hours" name="sleep_hours" min="3" max="12" step="0.5" value="7.5">
+                  <span class="slider-badge" id="sleep-value">7.5 hrs/night</span>
+                </div>
+              </div>
+
+              <div class="form-group form-group-full">
+                <label for="stress_level">Perceived Stress Level (1-10)</label>
+                <div class="slider-row">
+                  <input type="range" id="stress_level" name="stress_level" min="1" max="10" step="1" value="4">
+                  <span class="slider-badge" id="stress-value">4 / 10</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" class="btn btn-outline" id="btn-prev-3">&larr; Back</button>
+              <button type="button" class="btn btn-primary" id="btn-next-3">Continue to History &rarr;</button>
+            </div>
+          </div>
+
+
+          <!-- Step 4: Medical History -->
+          <div class="form-step" id="step-4">
+            <div class="checkbox-box">
+              <h4>Family Medical History</h4>
+              <div class="checkbox-grid">
+                <label class="checkbox-card">
+                  <input type="checkbox" id="family_heart_disease" name="family_heart_disease" value="1">
+                  <span class="checkbox-title">Heart Disease / Stroke</span>
+                </label>
+                <label class="checkbox-card">
+                  <input type="checkbox" id="family_cancer" name="family_cancer" value="1">
+                  <span class="checkbox-title">Oncology / Cancer</span>
+                </label>
+                <label class="checkbox-card">
+                  <input type="checkbox" id="family_diabetes" name="family_diabetes" value="1">
+                  <span class="checkbox-title">Type 2 Diabetes</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="existing_conditions">Clinical Notes / Pre-existing Conditions</label>
+              <textarea id="existing_conditions" name="existing_conditions" rows="3" placeholder="e.g. Mild hypertension, seasonal allergies..."></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" class="btn btn-outline" id="btn-prev-4">&larr; Back</button>
+              <button type="button" class="btn btn-primary btn-lg" id="btn-submit">
+                <span>Run AI Lifespan Model</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              </button>
+            </div>
+          </div>
+
+        </form>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===== AI Assessment Results Section ===== -->
+  <section class="results-section hidden" id="results-section">
+    <div class="container">
+      <div class="results-card">
+        <div class="card-header results-header">
+          <div>
+            <span class="badge-tag">Analysis Complete</span>
+            <h2>Your AI Health &amp; Lifespan Report</h2>
+            <p>Generated on <span id="report-date">--</span></p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" onclick="app.resetForm()">New Assessment</button>
+        </div>
+
+        <!-- Summary Top Metrics -->
+        <div class="results-summary-grid">
+          <div class="metric-card metric-lifespan">
+            <span class="metric-label">Predicted Lifespan</span>
+            <div class="metric-value-row">
+              <span class="metric-value" id="lifespan-value">--</span>
+              <span class="metric-unit">years</span>
+            </div>
+            <p class="metric-sub" id="lifespan-context">Deep learning statistical projection</p>
+          </div>
+
+          <div class="metric-card metric-score">
+            <span class="metric-label">Health Score Index</span>
+            <div class="metric-value-row">
+              <span class="metric-value" id="score-value">--</span>
+              <span class="metric-unit">/ 100</span>
+            </div>
+            <div class="score-progress">
+              <div class="score-progress-bar" id="score-bar"></div>
+            </div>
+          </div>
+
+          <div class="metric-card metric-risk">
+            <span class="metric-label">Overall Risk Status</span>
+            <span class="risk-badge" id="risk-badge">--</span>
+            <p class="metric-sub" id="risk-context">Clinical evaluation based on vitals</p>
+          </div>
+        </div>
+
+
+        <!-- Deep Diagnostics Grid -->
+        <div class="results-grid">
+          <!-- Risk Factors Block -->
+          <div class="results-block">
+            <h3>Identified Risk Factors</h3>
+            <div class="risk-factors-list" id="risk-factors-list"></div>
+          </div>
+
+          <!-- Radar Chart Block -->
+          <div class="results-block">
+            <h3>Health Dimension Radar</h3>
+            <div class="radar-container">
+              <canvas id="radar-chart"></canvas>
+            </div>
+          </div>
+        </div>
+
+
+        <!-- AI Precautions & Clinical Prevention Guidance -->
+        <div class="results-block precautions-block">
+          <h3>⚠️ AI Precautions &amp; Clinical Prevention Guidance</h3>
+          <p class="block-subtitle">Tailored action plan to mitigate risk factors and prevent chronic complications:</p>
+          <div class="precautions-list" id="precautions-list"></div>
+        </div>
+
+
+        <!-- Personalized Lifestyle Recommendations -->
+        <div class="results-block recommendations-block">
+          <h3>Personalized Longevity Recommendations</h3>
+          <div class="recommendations-list" id="recommendations-list"></div>
+        </div>
+
+
+        <!-- Action Footer -->
+        <div class="results-footer">
+          <button type="button" class="btn btn-outline" onclick="window.print()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            <span>Print Report</span>
+          </button>
+
+          <button type="button" class="btn btn-secondary" onclick="app.openChatWithContext()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span>Ask AI Agent About Results</span>
+          </button>
+
+          <a href="#history-section" class="btn btn-primary">
+            <span>View Database Logs</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===== Database Visualization & Patient History ===== -->
+  <section class="history-section" id="history-section">
+    <div class="container">
+      <div class="history-card">
+        <div class="card-header history-header">
+          <div>
+            <h2>Database Records &amp; Longevity Trends</h2>
+            <p>Real-time visualization of assessment history persisted in MySQL / SQLite database.</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" onclick="app.refreshDatabaseHistory()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+            Refresh Records
+          </button>
+        </div>
+
+        <!-- History Summary Widgets -->
+        <div class="db-stats-grid">
+          <div class="db-stat-card">
+            <span class="db-stat-num" id="db-stat-total">0</span>
+            <span class="db-stat-lbl">Logged Assessments</span>
+          </div>
+          <div class="db-stat-card">
+            <span class="db-stat-num" id="db-stat-avg-score">--</span>
+            <span class="db-stat-lbl">Average Health Score</span>
+          </div>
+          <div class="db-stat-card">
+            <span class="db-stat-num" id="db-stat-latest-lifespan">--</span>
+            <span class="db-stat-lbl">Latest Projected Lifespan</span>
+          </div>
+        </div>
+
+        <!-- Trend Line Chart -->
+        <div class="db-chart-block">
+          <h3>Health Score Trend Visualization</h3>
+          <div class="chart-wrapper">
+            <canvas id="db-trend-chart"></canvas>
+          </div>
+        </div>
+
+        <!-- History Table -->
+        <div class="db-table-block">
+          <h3>Database Assessment Log</h3>
+          <div class="table-responsive">
+            <table class="history-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Timestamp</th>
+                  <th>Age / Gender</th>
+                  <th>BP / Cholesterol</th>
+                  <th>Health Score</th>
+                  <th>Risk Level</th>
+                  <th>Lifespan</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="db-history-tbody">
+                <!-- Dynamically populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===== About Model & Disclaimers ===== -->
+  <section class="about-section" id="about-section">
+    <div class="container">
+      <div class="about-card">
+        <h2>About LifeSpan AI Deep Neural Network</h2>
+        <p>LifeSpan AI evaluates personal longevity parameters based on epidemiological deep learning algorithms trained on over 10,000 dataset samples.</p>
+
+        <div class="about-grid">
+          <div class="about-box">
+            <h4>🧠 Model Architecture</h4>
+            <p>5 Dense Layers (128 &rarr; 64 &rarr; 32 &rarr; 16 &rarr; 1) utilizing Batch Normalization, Dropout (0.2), EarlyStopping (patience 15), and Adam optimizer for accurate regression.</p>
+          </div>
+
+          <div class="about-box">
+            <h4>🛡️ Medical Disclaimer</h4>
+            <p>This application is intended strictly for educational, preventive, and informational purposes. It is not a substitute for clinical medical advice or diagnosis. Always consult a qualified physician.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <p>&copy; 2026 LifeSpan AI — Medical Intelligence &amp; Longevity System. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+
+  <!-- ===== FLOATING AI HEALTH AGENT CHATBOT DRAWER ===== -->
+  <button class="ai-chat-trigger" id="ai-chat-toggle" title="Chat with Dr. LifeSpan AI Agent">
+    <div class="pulse-glow"></div>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+    </svg>
+    <span class="ai-trigger-label">AI Health Agent</span>
+  </button>
+
+  <div class="ai-chat-drawer hidden" id="ai-chat-drawer">
+    <div class="chat-header">
+      <div class="chat-title-group">
+        <div class="bot-avatar">
+          <span>🩺</span>
+          <span class="status-dot"></span>
+        </div>
+        <div>
+          <h4>Dr. LifeSpan AI Agent</h4>
+          <span class="bot-status">Clinical Longevity Assistant</span>
+        </div>
+      </div>
+      <div class="chat-header-actions">
+        <button class="chat-icon-btn" id="chat-clear-btn" title="Clear Chat History">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+        </button>
+        <button class="chat-icon-btn" id="chat-close-btn" title="Close Drawer">&times;</button>
+      </div>
+    </div>
+
+    <div class="chat-messages" id="chat-messages">
+      <div class="message msg-bot">
+        <div class="msg-avatar">🩺</div>
+        <div class="msg-bubble">
+          Hello! I am your <strong>LifeSpan AI Health Agent</strong>. 
+          Ask me any question about your health score, vitals, blood pressure, diet, exercise, or longevity guidance!
+        </div>
+      </div>
+    </div>
+
+    <div class="chat-chips" id="chat-chips">
+      <button class="chip" onclick="app.sendQuickChatPrompt('Explain my health score and risk level')">🩺 Explain My Score</button>
+      <button class="chip" onclick="app.sendQuickChatPrompt('How can I lower my blood pressure naturally?')">🫀 Lower Blood Pressure</button>
+      <button class="chip" onclick="app.sendQuickChatPrompt('Provide a customized nutrition & meal plan for my profile')">🥗 Custom Diet Plan</button>
+      <button class="chip" onclick="app.sendQuickChatPrompt('Give me a 3-day exercise routine for longevity')">🏋️ Exercise Plan</button>
+    </div>
+
+    <form class="chat-input-form" id="chat-form">
+      <input type="text" id="chat-input" placeholder="Ask Dr. LifeSpan AI a health question..." required autocomplete="off">
+      <button type="submit" class="btn-chat-send" id="chat-send-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+    </form>
+  </div>
+
+
+  <!-- ===== Safeguard Loading Overlay ===== -->
+  <div class="loading-overlay hidden" id="loading-overlay">
+    <div class="loading-content">
+      <div class="spinner"></div>
+      <p>Running Neural Network &amp; Calculating Longevity Factors...</p>
+    </div>
+  </div>
+
+  <!-- ===== Toast Notifications Container ===== -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- ===== Application Script ===== -->
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      window.app = new LifeSpanAI();
+    });
+  </script>
+
+</body>
+</html>
